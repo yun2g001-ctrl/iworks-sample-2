@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>就労支援事業所 愛ワークス｜あなたの「働きたい」に寄り添う、あたたかな居場所</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+ :root {
+  /* カラー */
+  --bg-base: #FFFFFF;        /* 背景：真っ白 */
+  --color-main: #0F6E7A;       /* メイン：ティール（青緑） */
+  --bg-card: #E8F3F5;        /* カード背景：淡いティール */
+  --color-accent: #F4A261;     /* アクセント：明るいオレンジ */
+  --text-main: #1A1D20;      /* 文字色：シャープなチャコール */
+
+  /* フォント */
+  --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --font-display: "Inter", "Montserrat", sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.label-en {
+  font-family: var(--font-display);
+  color: var(--color-main);
+  letter-spacing: 0.08em;
+}
+
+.card {
+  background-color: var(--bg-card);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: var(--text-main);
+}
+    }
+
+    /* 背景1：全体固定（bg-hero.jpg をうっすら敷く） */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: url('./bg-hero.jpg') center/cover no-repeat;
+      opacity: 0.14;
+    }
+
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(252, 249, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #EAE0D2;
+      box-shadow: 0 4px 20px rgba(62, 54, 49, 0.05);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-area { display: flex; flex-direction: column; }
+    .logo-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--main-sage);
+      letter-spacing: 0.06em;
+    }
+    .logo-sub { font-size: 11px; color: var(--text-muted); }
+
+    nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+    nav a:not(.btn-contact-nav)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent-orange);
+      transition: width 0.3s ease;
+    }
+    nav a:not(.btn-contact-nav):hover { color: var(--main-sage); }
+    nav a:not(.btn-contact-nav):hover::after { width: 100%; }
+
+    .btn-contact-nav {
+      background-color: var(--accent-orange);
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(224, 142, 101, 0.25);
+      transition: transform 0.25s, background-color 0.25s;
+    }
+    .btn-contact-nav:hover {
+      background-color: #D37A4F;
+      transform: translateY(-2px);
+    }
+
+    /* ヒーロー */
+    .hero {
+      max-width: 1140px;
+      margin: 40px auto;
+      padding: 24px 24px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--main-sage-light);
+      color: var(--main-sage);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+.hero-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.45;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(80px);
+      animation: heroFadeUp 1.6s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title span { color: var(--main-sage); }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .hero-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 6px solid var(--white);
+      box-shadow: 0 18px 40px rgba(107, 142, 120, 0.16);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .hero-image-wrap:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(107, 142, 120, 0.22);
+    }
+    .hero-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
+    }
+    .hero-image-wrap:hover img { transform: scale(1.04); }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-main, .btn-sub {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
+    }
+    .btn-main {
+      background-color: var(--accent-orange);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(224, 142, 101, 0.25);
+    }
+    .btn-main:hover { transform: translateY(-3px) scale(1.02); background-color: #D37A4F; }
+    .btn-sub {
+      background-color: var(--white);
+      color: var(--main-sage);
+      border: 2px solid var(--main-sage);
+    }
+    .btn-sub:hover { transform: translateY(-3px); background-color: var(--main-sage-light); }
+
+    /* セクション共通 */
+    section {
+      position: relative;
+      padding: 72px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .section-header { text-align: center; margin-bottom: 42px; }
+    .section-sub {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 13px;
+      color: var(--accent-orange);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .section-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: clamp(24px, 3vw, 30px);
+      margin-top: 6px;
+    }
+
+    /* 特徴カード */
+.features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      padding: 32px 24px;
+      border-radius: 18px;
+      border: 1px solid #F0E8DD;
+      box-shadow: 0 10px 26px rgba(62, 54, 49, 0.05);
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(107, 142, 120, 0.15);
+    }
+
+.feature-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      height: 36px;
+      padding: 0 14px;
+      background-color: var(--accent-orange);
+      color: var(--white);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .feature-card {
+      text-align: left;
+    }
+    .feature-card p {
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .feature-card h3 {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 18px;
+      color: var(--main-sage);
+      margin-bottom: 12px;
+    }
+    .feature-card p { font-size: 14px; color: var(--text-muted); text-align: left; }
+
+    /* 背景2：活動・ギャラリー・動画セクション */
+    .band-bg {
+      position: relative;
+      isolation: isolate;
+      background: rgba(244, 237, 228, 0.85);
+      border-radius: 28px;
+      max-width: 1180px;
+      margin: 24px auto;
+      overflow: hidden;
+    }
+    .band-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: url('./bg-activities.jpg') center/cover no-repeat;
+      opacity: 0.2;
+    }
+
+    /* 動画ショーケース */
+    .movie-wrap {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .movie-wrap video {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      border: 5px solid var(--white);
+      box-shadow: 0 14px 32px rgba(62, 54, 49, 0.12);
+      background: #000;
+    }
+
+    /* ギャラリー（ホバーでふんわり拡大） */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .gallery-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #EFE6D8;
+      box-shadow: 0 10px 24px rgba(62, 54, 49, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 38px rgba(107, 142, 120, 0.16);
+    }
+    .gallery-img-box { overflow: hidden; background: #F5EFE6; }
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+    }
+    .gallery-card:hover img { transform: scale(1.06); }
+    .gallery-caption {
+      padding: 16px;
+      text-align: center;
+    }
+    .gallery-caption strong {
+      display: block;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      color: var(--main-sage);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .gallery-caption span { font-size: 13px; color: var(--text-muted); }
+
+    /* スクロールで何度でも下からせり上がる演出 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      will-change: transform, opacity;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 1.4s cubic-bezier(.16, 1, .3, 1),
+                  transform 1.4s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    footer {
+      background-color: var(--main-sage);
+      color: var(--white);
+      padding: 48px 24px 28px;
+      text-align: center;
+      margin-top: 64px;
+    }
+    .footer-logo { font-family: 'Zen Maru Gothic', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .copyright { font-size: 12px; color: rgba(255, 255, 255, 0.72); margin-top: 20px; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; margin: 16px auto; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .features-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .band-bg { border-radius: 0; }
+    }
+
+/* 3つの特徴：縦並び・読みやすさ改善 */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 18px;
+  padding: 26px 30px;
+  text-align: left;
+}
+
+.feature-badge {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 60px;
+  min-width: 60px;
+  height: 60px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.feature-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.feature-card p {
+  margin: 0;
+  line-height: 1.9;
+  text-align: left;
+}
+
+/* お問い合わせエリア */
+footer {
+  background: #6B8E78;
+  color: #FFFFFF;
+  padding: 65px 24px 35px;
+  text-align: center;
+  margin-top: 64px;
+}
+
+.contact-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.contact-sub {
+  display: block;
+  color: #F7C5A8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.contact-inner h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(28px, 4vw, 36px);
+  margin-bottom: 18px;
+}
+
+.contact-lead {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-desc {
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(255,255,255,0.9);
+}
+
+.contact-decoration {
+  width: 55px;
+  height: 3px;
+  background: #E8B18F;
+  margin: 32px auto;
+  border-radius: 10px;
+}
+
+.footer-logo {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+}
+
+.copyright {
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
+  margin-top: 25px;
+}
+
+/* お問い合わせフォーム */
+.contact-form {
+  max-width: 580px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  text-align: left;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  color: #3E3631;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group label span {
+  display: inline-block;
+  color: #FFFFFF;
+  background: #E08E65;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E5DED5;
+  border-radius: 9px;
+  background: #FCF9F4;
+  color: #3E3631;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s,
+              box-shadow 0.25s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6B8E78;
+  box-shadow: 0 0 0 3px rgba(107,142,120,0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.8;
+}
+
+.contact-submit {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 30px auto 0;
+  padding: 15px;
+  border: none;
+  border-radius: 999px;
+  background: #E08E65;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s,
+              transform 0.25s;
+}
+
+.contact-submit:hover {
+  background: #D37A4F;
+  transform: translateY(-3px);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 24px 18px;
+  }
+
+  .contact-inner h2 {
+    font-size: 28px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <span class="logo-title">愛ワークス</span>
+      <span class="logo-sub">就労継続支援A型事業所</span>
+    </div>
+    <nav>
+      <a href="#features">3つの特徴</a>
+      <a href="#movie">動画で紹介</a>
+      <a href="#gallery">活動風景</a>
+      <a href="#contact" class="btn-contact-nav">見学・ご相談</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <span class="hero-tag">自分らしく、一歩ずつ。</span>
+      <h1 class="hero-title">
+        今日が<span>ほっと安心</span>できる場所、<br>
+        明日が楽しみになる場所。
+      </h1>
+      <p class="hero-desc">
+        愛ワークスは、一人ひとりの「やってみたい」に寄り添い、自分のペースで安心して働ける就労支援事業所です。
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-main">見学・体験を申し込む</a>
+        <a href="#gallery" class="btn-sub">活動風景を見る</a>
+      </div>
+    </div>
+    
+<div class="hero-image-wrap">
+      <img src="./work-1.jpg" alt="愛ワークスでのあたたかい活動風景">
+    </div>
+
+    </div>
+
+  <section id="features">
+    <div class="section-header reveal">
+      <span class="section-sub">OUR FEATURES</span>
+      <h2 class="section-title">愛ワークスの3つの特徴</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-badge">01</span>
+        <h3>自分のペースで働ける</h3>
+        <p>週1日・短時間からのスタートも大歓迎。体調や気持ちに合わせて無理なく進められます。</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-badge">02</span>
+        <h3>あたたかな居場所</h3>
+        <p>「おはよう」と笑顔で迎え合えるアットホームな雰囲気。いつでも相談できるスタッフがそばにいます。</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-badge">03</span>
+        <h3>多彩なお仕事・創作</h3>
+        <p>軽作業・手芸・パソコン作業など、得意や興味に合わせてさまざまな活動に挑戦できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band-bg">
+    <section id="movie">
+      <div class="section-header reveal">
+        <span class="section-sub">MOVIE</span>
+        <h2 class="section-title">動画で見る愛ワークス</h2>
+      </div>
+      <div class="movie-wrap reveal">
+        <video controls playsinline preload="metadata" poster="./main-visual.jpg">
+          <source src="./iworks-movie.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="gallery" style="padding-top: 0;">
+      <div class="section-header reveal">
+        <span class="section-sub">GALLERY</span>
+        <h2 class="section-title">日々の活動風景</h2>
+      </div>
+      <div class="gallery-grid">
+        
+<article class="gallery-card reveal">
+          <div class="gallery-img-box">
+            <img src="./work-1.webp" alt="軽作業・クラフトの様子" onerror="this.closest('.gallery-card').style.display='none'">
+          </div>
+          <div class="gallery-caption">
+            <strong>軽作業・クラフト</strong>
+            <span>袋詰めやハンドメイド制作など、手先の作業に取り組んでいます。</span>
+          </div>
+        </article>
+        <article class="gallery-card reveal">
+          <div class="gallery-img-box">
+            <img src="./work-3.webp" alt="パソコン作業の様子" onerror="this.closest('.gallery-card').style.display='none'">
+          </div>
+          <div class="gallery-caption">
+            <strong>パソコン作業</strong>
+            <span>データ入力やデザイン制作など、基礎からゆっくり学べます。</span>
+          </div>
+        </article>
+        <article class="gallery-card reveal">
+          <div class="gallery-img-box">
+            <img src="./work-4.webp" alt="交流・イベントの様子" onerror="this.closest('.gallery-card').style.display='none'">
+          </div>
+          <div class="gallery-caption">
+            <strong>交流・イベント</strong>
+            <span>季節の行事や親睦会など、ほっと息抜きできる時間も大切にしています。</span>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="contact-inner">
+
+    <span class="contact-sub">CONTACT</span>
+    <h2>見学・ご相談</h2>
+
+    <p class="contact-lead">
+      まずは気軽にお話ししませんか？
+    </p>
+
+    <p class="contact-desc">
+      見学・体験についてのご相談をお待ちしています。
+    </p>
+
+    <div class="contact-decoration"></div>
+
+    <form class="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST">
+
+      <div class="form-group">
+        <label for="user-name">お名前 <span>必須</span></label>
+        <input type="text" id="user-name"
+               name="お名前" placeholder="お名前を入力してください"
+               required>
+      </div>
+
+      <div class="form-group">
+        <label for="user-email">メールアドレス <span>必須</span></label>
+        <input type="email" id="user-email"
+               name="メールアドレス"
+               placeholder="example@mail.com"
+               required>
+      </div>
+
+      <div class="form-group">
+        <label for="user-tel">電話番号</label>
+        <input type="tel" id="user-tel"
+               name="電話番号"
+               placeholder="電話番号を入力してください">
+      </div>
+
+      <div class="form-group">
+        <label for="user-message">メッセージ <span>必須</span></label>
+        <textarea id="user-message"
+                  name="メッセージ"
+                  rows="6"
+                  placeholder="ご相談内容をご入力ください"
+                  required></textarea>
+      </div>
+
+      <button type="submit" class="contact-submit">
+        送信する
+      </button>
+
+    </form>
+
+    <div class="contact-decoration"></div>
+
+    <div class="footer-logo">愛ワークス</div>
+    <p class="footer-sub">就労継続支援A型事業所</p>
+
+    <p class="copyright">
+      © 2026 愛ワークス All Rights Reserved.
+    </p>
+
+  </div>
+</footer>
+
+<script>
+  const revealTargets = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('visible'));
+  }
+</script>
+
+</body>
+</html>
