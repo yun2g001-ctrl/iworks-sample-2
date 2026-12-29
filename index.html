@@ -12,40 +12,26 @@
 
   <style>
 
- :root {
-  /* カラー */
-  --bg-base: #FFFFFF;        /* 背景：真っ白 */
-  --color-main: #0F6E7A;       /* メイン：ティール（青緑） */
-  --bg-card: #E8F3F5;        /* カード背景：淡いティール */
-  --color-accent: #F4A261;     /* アクセント：明るいオレンジ */
-  --text-main: #1A1D20;      /* 文字色：シャープなチャコール */
+:root {
+      --bg-warm: #F8F9FA;              /* 清潔感のある極薄グレー */
+      --main-sage: #1D3557;             /* 落ち着いたネイビー */
+      --main-sage-light: #EEF2F6;       /* カード背景用の淡いネイビー系 */
+      --accent-orange: #C8A252;         /* 控えめなゴールド */
+      --accent-orange-light: #FBF6EA;   /* ゴールド系の淡い背景 */
+      --text-dark: #22252A;             /* やわらかい濃グレー */
+      --text-muted: #5C636D;            /* 補助テキスト用グレー */
+      --white: #FFFFFF;
+    }
 
-  /* フォント */
-  --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --font-display: "Inter", "Montserrat", sans-serif;
-}
-
-body {
-  margin: 0;
-  background-color: var(--bg-base);
-  color: var(--text-main);
-  font-family: var(--font-sans);
-}
-
-.label-en {
-  font-family: var(--font-display);
-  color: var(--color-main);
-  letter-spacing: 0.08em;
-}
-
-.card {
-  background-color: var(--bg-card);
-}
-
-.btn-accent {
-  background-color: var(--color-accent);
-  color: var(--text-main);
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      overflow-x: clip;
+      background-color: var(--bg-warm);
+      color: var(--text-dark);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.85;
     }
 
     /* 背景1：全体固定（bg-hero.jpg をうっすら敷く） */
