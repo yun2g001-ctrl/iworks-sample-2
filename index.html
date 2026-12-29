@@ -365,6 +365,94 @@
                   transform 1.4s cubic-bezier(.16, 1, .3, 1);
     }
 
+<style>
+  .access-section {
+    max-width: 960px;
+    margin: 64px auto;
+    padding: 0 20px;
+  }
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .access-card {
+    background: var(--main-sage-light, #EEF2F6);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .access-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+    color: var(--main-sage, #1D3557);
+  }
+  .access-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .access-list dt {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-muted, #5C636D);
+  }
+  .access-list dd {
+    margin: 2px 0 0;
+    word-break: break-all;
+  }
+  .map-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e5e7eb;
+  }
+  .map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 768px) {
+    .access-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="access" class="access-section">
+  <div class="access-grid">
+    <div class="access-card">
+      <h3>お問い合わせ・アクセス</h3>
+      <dl class="access-list">
+        <div>
+          <dt>お問い合わせ</dt>
+          <dd><a href="mailto:iworks.4530041@gmail.com">iworks.4530041@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>所在地</dt>
+          <dd>名古屋市〇〇区〜</dd>
+        </div>
+        <div>
+          <dt>営業時間</dt>
+          <dd>AM9:00〜PM5:00</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="map-box">
+      <iframe
+        src="ここにGoogleマップの埋め込みURLを貼る"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+        title="所在地マップ">
+      </iframe>
+    </div>
+  </div>
+</section>
+    
     footer {
       background-color: var(--main-sage);
       color: var(--white);
